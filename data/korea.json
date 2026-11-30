@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T23:34:42.011Z",
+ "updatedAt": "2026-11-30T06:20:22.227Z",
  "date": "2026-11-30",
  "items": [
   {
@@ -190,6 +190,40 @@
    "start": "2026-11-27",
    "end": "2026-12-01",
    "target": [
+    "위기가정"
+   ],
+   "category": [
+    "생계비",
+    "의료비"
+   ],
+   "fetchedAt": "2026-11-30"
+  },
+  {
+   "source": "bokji",
+   "title": "2026년 쌀타 쌀 지원사업(~12/11)",
+   "org": "사회복지법인우양",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33287",
+   "start": "2026-11-30",
+   "end": "2026-12-11",
+   "target": [
+    "노인"
+   ],
+   "category": [
+    "의료비",
+    "위기긴급지원"
+   ],
+   "fetchedAt": "2026-11-30"
+  },
+  {
+   "source": "bokji",
+   "title": "'27년1분기위기가정지원사업(~12.31)",
+   "org": "대한사회복지회",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33290",
+   "start": "2026-11-30",
+   "end": "2026-12-31",
+   "target": [
+    "아동",
+    "청소년",
     "위기가정"
    ],
    "category": [
