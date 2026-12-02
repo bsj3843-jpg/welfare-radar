@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-01T00:02:08.326Z",
- "date": "2026-12-01",
+ "updatedAt": "2026-12-02T00:10:32.530Z",
+ "date": "2026-12-02",
  "items": [
   {
    "source": "bokji",
@@ -13,7 +13,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -31,7 +31,7 @@
     "의료비",
     "물품지원"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -60,7 +60,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -76,7 +76,7 @@
     "자립지원",
     "심리정서지원"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -94,7 +94,7 @@
     "교육비",
     "위기긴급지원"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -108,7 +108,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -123,7 +123,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -140,22 +140,6 @@
   },
   {
    "source": "bokji",
-   "title": "야간돌봄교실 포티야(夜)놀자(4기) 운영기관 모집 공고 (~'26.12.1.(화) 14:00)",
-   "org": "한국공항공사",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33264",
-   "start": "2026-11-20",
-   "end": "2026-12-01",
-   "target": [
-    "아동",
-    "청년"
-   ],
-   "category": [
-    "교육비"
-   ],
-   "fetchedAt": "2026-11-30"
-  },
-  {
-   "source": "bokji",
    "title": "쌍용종합사회복지관 위탁운영자 모집 재공고",
    "org": "천안시청",
    "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33272",
@@ -165,23 +149,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-11-30"
-  },
-  {
-   "source": "bokji",
-   "title": "2026 위기가정 지원 사업 안내",
-   "org": "KBS강태원복지재단",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33283",
-   "start": "2026-11-27",
-   "end": "2026-12-01",
-   "target": [
-    "위기가정"
-   ],
-   "category": [
-    "생계비",
-    "의료비"
-   ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -197,7 +165,7 @@
     "의료비",
     "위기긴급지원"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "bokji",
@@ -215,7 +183,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-11-30"
+   "fetchedAt": "2026-12-02"
   },
   {
    "source": "kaswc",
