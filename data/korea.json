@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T06:20:21.644Z",
- "date": "2026-12-03",
+ "updatedAt": "2026-12-04T00:20:22.371Z",
+ "date": "2026-12-04",
  "items": [
   {
    "source": "bokji",
@@ -31,7 +31,7 @@
     "의료비",
     "물품지원"
    ],
-   "fetchedAt": "2026-12-02"
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "bokji",
@@ -60,7 +60,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-02"
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "bokji",
@@ -76,7 +76,7 @@
     "자립지원",
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-02"
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "bokji",
@@ -90,7 +90,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-02"
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "bokji",
@@ -116,7 +116,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-02"
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "bokji",
@@ -132,11 +132,11 @@
     "의료비",
     "위기긴급지원"
    ],
-   "fetchedAt": "2026-12-02"
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "bokji",
-   "title": "'27년1분기위기가정지원사업(~12.31)",
+   "title": "2027년 1분기 위기가정지원사업 (~12.31)",
    "org": "대한사회복지회",
    "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33290",
    "start": "2026-11-30",
@@ -150,7 +150,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-02"
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "bokji",
@@ -201,6 +201,20 @@
     "물품지원"
    ],
    "fetchedAt": "2026-12-03"
+  },
+  {
+   "source": "bokji",
+   "title": "(재)우천복지재단 위기지원사업 안내 (2026-2차)",
+   "org": "우천복지재단",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33319",
+   "start": "2026-12-03",
+   "end": "2026-12-22",
+   "target": [],
+   "category": [
+    "생계비",
+    "의료비"
+   ],
+   "fetchedAt": "2026-12-04"
   },
   {
    "source": "kaswc",
