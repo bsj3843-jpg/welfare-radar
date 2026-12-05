@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-04T06:20:23.354Z",
- "date": "2026-12-04",
+ "updatedAt": "2026-12-05T03:05:46.396Z",
+ "date": "2026-12-05",
  "items": [
   {
    "source": "bokji",
@@ -59,22 +59,6 @@
    "category": [
     "교육비",
     "자립지원"
-   ],
-   "fetchedAt": "2026-12-04"
-  },
-  {
-   "source": "bokji",
-   "title": "크리스마스 꾸러미 물품 지원사업 참여 기관 모집",
-   "org": "사회복지법인 세이브더칠드런코리아",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33248",
-   "start": "2026-11-16",
-   "end": "2026-12-04",
-   "target": [
-    "아동"
-   ],
-   "category": [
-    "자립지원",
-    "심리정서지원"
    ],
    "fetchedAt": "2026-12-04"
   },
@@ -166,7 +150,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-03"
+   "fetchedAt": "2026-12-05"
   },
   {
    "source": "bokji",
@@ -184,7 +168,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-03"
+   "fetchedAt": "2026-12-05"
   },
   {
    "source": "bokji",
@@ -200,7 +184,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-12-03"
+   "fetchedAt": "2026-12-05"
   },
   {
    "source": "bokji",
@@ -411,20 +395,6 @@
    "target": [],
    "category": [
     "위기긴급지원"
-   ]
-  },
-  {
-   "source": "kaswc",
-   "title": "올키즈기프트 ‘2026 하반기 HEX 악기나눔 이벤트’",
-   "org": "함께걷는아이들",
-   "url": "https://share.kaswc.or.kr/info2/9726",
-   "start": "2026-11-23",
-   "end": "2026-12-04",
-   "target": [
-    "아동"
-   ],
-   "category": [
-    "기타"
    ]
   },
   {
