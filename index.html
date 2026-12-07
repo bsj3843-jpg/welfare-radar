@@ -552,7 +552,7 @@
 </div>
 
 <script>
-  var LAST_UPDATED = "2026-12-05";
+  var LAST_UPDATED = "2026-12-07";
   var API_BASE = "https://snwc.netlify.app";
 
   var SOURCES = { kpang: "정보광장", holt: "홀트아동복지회", kaswc: "한국사회복지관협회", saswc: "서울시사회복지관협회", bokji: "복지넷", user: "직원 등록" };
@@ -593,6 +593,8 @@
   ];
 
   var PROGRAMS = [
+    {source:"kpang", title:"2027년도 삼성화재 교통사고 유자녀 장학사업", org:"아이들과미래재단", url:"https://kpang.kr/2026120702/", start:"2026-12-07", end:"2026-12-14", target:["아동","청소년","위기가정"], category:["교육비"]},
+    {source:"kpang", title:"2027년 국립김해숲체원 숲체험교육사업 1분기 정기모집", org:"국립김해숲체원", url:"https://kpang.kr/2026120701/", start:"2026-12-07", end:"2026-12-10", target:["장애인","한부모","다문화"], category:["기타"]},
     {source:"kpang", title:"2027년 1분기 국립산림치유원 나눔숲 캠프", org:"한국산림복지진흥원 국립산림치유원", url:"https://kpang.kr/2026120408/", start:"2026-12-04", end:"2027-02-15", target:[], category:["심리정서지원"]},
     {source:"kpang", title:"2026년 저소득 여성 화장품 지원사업 참여기관 모집", org:"우양재단", url:"https://kpang.kr/2026120407/", start:"2026-12-04", end:"2026-12-13", target:[], category:["물품지원"]},
     {source:"kpang", title:"2027년 빛의소리 희망기금 장학사업 영아티스트 오디션 모집", org:"함께걷는아이들", url:"https://kpang.kr/2026120406/", start:"2026-12-01", end:"2026-12-31", target:["청소년","청년","장애인"], category:["교육비"]},
@@ -603,7 +605,6 @@
     {source:"kpang", title:"2027년 그루터기 학습멘토링 ‘같이에듀’ 7기 초·중·고 참여기관 모집", org:"아이들과미래재단", url:"https://kpang.kr/2026120401/", start:"2026-12-03", end:"2026-12-28", target:["아동","청소년"], category:["교육비"]},
     {source:"kpang", title:"[대전] 2026 창작오페라 ‘시간을 거슬러, 파리로!’ 무료 관람 지원", org:"알리오페라단", url:"https://kpang.kr/2026120203/", start:"2026-12-02", end:"2099-12-31", target:[], category:["기타"]},
     {source:"kpang", title:"2026 하반기 카카오같이가치 사회적경제영역 같이기부 모금함 개설 참여단체 모집", org:"카카오같이가치·함께일하는재단", url:"https://kpang.kr/2026120202/", start:"2026-12-02", end:"2026-12-31", target:[], category:["기타"]},
-    {source:"kpang", title:"2026년 여성가장 긴급지원사업 신청 안내", org:"재단법인 바보의나눔", url:"https://kpang.kr/2026120201/", start:"2026-12-02", end:"2026-12-05", target:["한부모","위기가정"], category:["생계비","위기긴급지원"]},
     {source:"kpang", title:"2027년 녹색교통운동 교통사고 피해가정 장학금 지원사업", org:"녹색교통운동", url:"https://kpang.kr/2026120104/", start:"2026-11-11", end:"2026-12-31", target:["아동","청소년","위기가정"], category:["교육비"]},
     {source:"kpang", title:"2026년 우양재단 쌀타 쌀 지원사업", org:"우양재단", url:"https://kpang.kr/2026120103/", start:"2026-11-30", end:"2026-12-11", target:["노인"], category:["물품지원"]},
     {source:"kpang", title:"2026년 본도시락과 함께하는 아동·청소년 도시락 지원사업", org:"함께하는 사랑밭", url:"https://kpang.kr/2026120102/", start:"2026-12-14", end:"2026-12-18", target:["아동","청소년"], category:["물품지원"]},
@@ -619,7 +620,6 @@
     {source:"kpang", title:"2026년 장애인·장애인단체 자동차 정비 지원사업 ‘드림카 시즌 14’", org:"한국장애인재단", url:"https://kpang.kr/2026112701/", start:"2026-09-14", end:"2099-12-31", target:["장애인"], category:["기타"]},
     {source:"kpang", title:"[대전] 2027년 소규모 복지기관 지원사업", org:"대전사회복지공동모금회", url:"https://kpang.kr/2026112606/", start:"2026-11-23", end:"2026-12-11", target:[], category:["기타"]},
     {source:"kpang", title:"2027년 교통사고 피해가정 신규 장학생 모집", org:"녹색교통운동", url:"https://kpang.kr/2026112605/", start:"2026-11-11", end:"2026-12-31", target:["아동","청소년","위기가정"], category:["교육비"]},
-    {source:"kpang", title:"나·너·우리다움 지원사업 ‘출동! 마음 배달부’ 참여기관 모집", org:"사단법인 도구", url:"https://kpang.kr/2026112602/", start:"2026-11-25", end:"2026-12-06", target:["아동"], category:["심리정서지원"]},
     {source:"kpang", title:"2027 우리찬스 서포터즈 1기 모집", org:"우리금융미래재단·굿네이버스", url:"https://kpang.kr/2026112302/", start:"2026-12-04", end:"2027-12-27", target:["청년"], category:["자립지원"]},
     {source:"kpang", title:"2027 삼성 다문화청소년 스포츠 클래스 참여기관 모집", org:"삼성 다문화청소년 스포츠 클래스", url:"https://kpang.kr/2026112301/", start:"2026-11-16", end:"2026-12-18", target:["아동","청소년","다문화"], category:["교육비"]},
     {source:"kpang", title:"[사랑의열매] 배분사업 아이디어 공모전", org:"사회복지공동모금회", url:"https://kpang.kr/2026112004/", start:"2026-11-16", end:"2027-01-15", target:[], category:["기타"]},
