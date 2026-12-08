@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-05T03:05:46.396Z",
- "date": "2026-12-05",
+ "updatedAt": "2026-12-08T06:20:21.596Z",
+ "date": "2026-12-08",
  "items": [
   {
    "source": "bokji",
@@ -31,7 +31,7 @@
     "의료비",
     "물품지원"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -60,7 +60,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -74,7 +74,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -100,7 +100,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -116,7 +116,7 @@
     "의료비",
     "위기긴급지원"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -134,7 +134,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -150,7 +150,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-05"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -168,7 +168,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-05"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -184,7 +184,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-12-05"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -198,7 +198,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "bokji",
@@ -214,7 +214,23 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-04"
+   "fetchedAt": "2026-12-08"
+  },
+  {
+   "source": "bokji",
+   "title": "1,2월 생일 청소년을 위한 공연 티켓 선물 <생일에 떠나는 뮤지컬 바캉스>",
+   "org": "사단법인 김제동과어깨동무",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33335",
+   "start": "2026-12-08",
+   "end": "2026-12-18",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-08"
   },
   {
    "source": "kaswc",
