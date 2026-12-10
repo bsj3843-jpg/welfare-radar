@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-09T00:04:40.234Z",
- "date": "2026-12-09",
+ "updatedAt": "2026-12-10T00:11:11.565Z",
+ "date": "2026-12-10",
  "items": [
   {
    "source": "bokji",
@@ -31,7 +31,7 @@
     "의료비",
     "물품지원"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -60,7 +60,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -74,7 +74,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -103,7 +103,7 @@
     "의료비",
     "위기긴급지원"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -121,7 +121,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -137,7 +137,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -155,23 +155,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-08"
-  },
-  {
-   "source": "bokji",
-   "title": "조손가정 대상 겨울 의류 지원 사업 '산타의 옷장' ~ 12/9",
-   "org": "사단법인 해피기버",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33315",
-   "start": "2026-12-03",
-   "end": "2026-12-09",
-   "target": [
-    "아동",
-    "한부모"
-   ],
-   "category": [
-    "물품지원"
-   ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -185,7 +169,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -201,7 +185,7 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -217,7 +201,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-12-08"
+   "fetchedAt": "2026-12-10"
   },
   {
    "source": "kaswc",
