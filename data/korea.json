@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-10T00:11:11.565Z",
- "date": "2026-12-10",
+ "updatedAt": "2026-12-11T06:20:20.502Z",
+ "date": "2026-12-11",
  "items": [
   {
    "source": "bokji",
@@ -202,6 +202,19 @@
     "물품지원"
    ],
    "fetchedAt": "2026-12-10"
+  },
+  {
+   "source": "bokji",
+   "title": "자동문 무료설치 캠페인",
+   "org": "주식회사코아드",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33351",
+   "start": "2026-12-11",
+   "end": "2099-12-31",
+   "target": [],
+   "category": [
+    "기타"
+   ],
+   "fetchedAt": "2026-12-11"
   },
   {
    "source": "kaswc",
