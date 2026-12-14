@@ -552,7 +552,7 @@
 </div>
 
 <script>
-  var LAST_UPDATED = "2026-12-11";
+  var LAST_UPDATED = "2026-12-14";
   var API_BASE = "https://snwc.netlify.app";
 
   var SOURCES = { kpang: "정보광장", holt: "홀트아동복지회", kaswc: "한국사회복지관협회", saswc: "서울시사회복지관협회", bokji: "복지넷", user: "직원 등록" };
@@ -593,23 +593,23 @@
   ];
 
   var PROGRAMS = [
+    {source:"kpang", title:"2026년 우양재단 ‘쌀타의 과일선물’ 지원사업", org:"우양재단", url:"https://kpang.kr/2026121405/", start:"2026-12-11", end:"2026-12-20", target:["아동"], category:["물품지원"]},
+    {source:"kpang", title:"희귀난치성질환 및 장애아동·청소년 의료비 지원사업", org:"밀알복지재단", url:"https://kpang.kr/2026121404/", start:"2026-12-14", end:"2099-12-31", target:["장애인", "아동", "청소년"], category:["의료비"]},
+    {source:"kpang", title:"2027년 1분기 국립진안고원산림치유원 숲체험교육사업 수시 모집", org:"국립진안고원산림치유원", url:"https://kpang.kr/2026121403/", start:"2026-12-14", end:"2026-12-27", target:["전체"], category:["심리정서지원"]},
+    {source:"kpang", title:"삼성꿈장학재단 2027년 신규 대학희망장학생 모집", org:"삼성꿈장학재단", url:"https://kpang.kr/2026121402/", start:"2026-12-10", end:"2027-01-11", target:["청년"], category:["교육비"]},
+    {source:"kpang", title:"[경기남] 2027년 나답게 크는 아이 지원사업 참여기관 모집", org:"지역아동센터경기남부지원단", url:"https://kpang.kr/2026121401/", start:"2026-12-11", end:"2026-12-24", target:["아동", "청소년"], category:["교육비"]},
     {source:"kpang", title:"2027년 상반기 자립준비청년 식재료 지원사업", org:"KBS강태원복지재단", url:"https://kpang.kr/2026121003/", start:"2026-12-08", end:"2026-12-30", target:["청년"], category:["자립지원", "물품지원"]},
-    {source:"kpang", title:"2027년 상반기 빛이나 청년 문화·예술활동 지원사업", org:"재단법인 빛이나", url:"https://kpang.kr/2026121002/", start:"2026-12-07", end:"2027-01-05", target:["청년"], category:["기타"]},
-    {source:"kpang", title:"[전남] 2027년 1차 국립화순치유의숲 숲체험교육사업 참여기관 모집", org:"국립나주숲체원 국립화순치유의숲", url:"https://kpang.kr/2026121001/", start:"2026-12-09", end:"2027-03-20", target:["전체"], category:["심리정서지원"]},
-    {source:"kpang", title:"[전국] 1·2월 생일 청소년 공연 티켓 지원사업 「생일에 떠나는 뮤지컬 바캉스」", org:"사단법인 김제동과어깨동무", url:"https://kpang.kr/2026120901/", start:"2026-12-09", end:"2026-12-18", target:["청소년"], category:["물품지원"]},
-    {source:"kpang", title:"[대전] 2027년 소규모 복지시설 간식지원사업 「간식왔슈」", org:"대전광역시립장애인종합복지관", url:"https://kpang.kr/2026120904/", start:"2026-12-09", end:"2026-12-11", target:[], category:["물품지원"]},
+    {source:"kpang", title:"2027년 상반기 빛이나 문화·예술활동 지원사업", org:"재단법인 빛이나", url:"https://kpang.kr/2026121002/", start:"2026-12-07", end:"2027-01-05", target:[], category:["기타"]},
+    {source:"kpang", title:"2027년 1차 국립화순치유의숲 숲체험교육사업 참여기관 모집", org:"국립나주숲체원 국립화순치유의숲", url:"https://kpang.kr/2026121001/", start:"2026-12-09", end:"2027-03-20", target:["전체"], category:["심리정서지원"]},
+    {source:"kpang", title:"1·2월 생일 청소년 공연 티켓 지원사업 「생일에 떠나는 뮤지컬 바캉스」", org:"사단법인 김제동과어깨동무", url:"https://kpang.kr/2026120901/", start:"2026-12-09", end:"2026-12-18", target:["청소년"], category:["물품지원"]},
+    {source:"kpang", title:"2027년 상반기 빛이나 청년 문화·예술활동 지원사업 모집", org:"재단법인 빛이나", url:"https://kpang.kr/2026120903/", start:"2026-12-07", end:"2027-01-05", target:["청년"], category:["기타"]},
     {source:"kpang", title:"2026년 청소년 예술인 동계 중식지원사업", org:"재단법인 빛이나", url:"https://kpang.kr/2026120804/", start:"2026-12-07", end:"2026-12-24", target:["청소년"], category:["생계비"]},
     {source:"kpang", title:"ABL생명과 함께하는 자립준비청년 미래설계 지원사업", org:"세이브더칠드런", url:"https://kpang.kr/2026120803/", start:"2026-12-07", end:"2026-12-21", target:["청년"], category:["자립지원"]},
     {source:"kpang", title:"[대구] 2027년 소규모 복지기관 지원사업", org:"대구사회복지공동모금회", url:"https://kpang.kr/2026120802/", start:"2026-12-07", end:"2027-01-05", target:[], category:["기타"]},
     {source:"kpang", title:"[대구] 2027년 복지현안지원사업", org:"대구사회복지공동모금회", url:"https://kpang.kr/2026120801/", start:"2026-12-07", end:"2027-01-05", target:[], category:["기타"]},
     {source:"kpang", title:"2027년도 삼성화재 교통사고 유자녀 장학사업", org:"아이들과미래재단", url:"https://kpang.kr/2026120702/", start:"2026-12-07", end:"2026-12-14", target:["아동", "청소년"], category:["교육비"]},
     {source:"kpang", title:"2027년 1분기 국립산림치유원 나눔숲 캠프", org:"한국산림복지진흥원 국립산림치유원", url:"https://kpang.kr/2026120408/", start:"2026-12-04", end:"2027-02-15", target:["전체"], category:["심리정서지원"]},
-    {source:"kpang", title:"2026년 저소득 여성 화장품 지원사업 참여기관 모집", org:"우양재단", url:"https://kpang.kr/2026120407/", start:"2026-12-04", end:"2026-12-13", target:[], category:["물품지원"]},
     {source:"kpang", title:"2027년 빛의소리 희망기금 장학사업 영아티스트 오디션 모집", org:"함께걷는아이들", url:"https://kpang.kr/2026120406/", start:"2026-12-01", end:"2026-12-31", target:["장애인", "청소년", "청년"], category:["교육비"]},
-    {source:"kpang", title:"2026년 우천복지재단 위기지원사업 2차 모집", org:"우천복지재단", url:"https://kpang.kr/2026120404/", start:"2026-12-03", end:"2026-12-22", target:["위기가정"], category:["위기긴급지원", "의료비", "주거비", "생계비"]},
-    {source:"kpang", title:"[인천·경기] 인천공항 가치점프 7기 학습센터 모집", org:"사단법인 점프", url:"https://kpang.kr/2026120403/", start:"2026-12-02", end:"2026-12-14", target:["다문화", "청소년"], category:["교육비"]},
-    {source:"kpang", title:"[서울] 그루터기 학습멘토링 같이에듀 7기 느린학습자 참여기관(멘티) 모집", org:"아이들과미래재단", url:"https://kpang.kr/2026120402/", start:"2026-12-03", end:"2026-12-28", target:["아동"], category:["교육비"]},
-    {source:"kpang", title:"2027년 그루터기 학습멘토링 ‘같이에듀’ 7기 초·중·고 참여기관 모집", org:"아이들과미래재단", url:"https://kpang.kr/2026120401/", start:"2026-12-03", end:"2026-12-28", target:["아동", "청소년"], category:["교육비"]},
     {source:"holt", title:"국내·외 입양인 및 입양가족을 위한 홈페이지 「ITDA 잇다」개설안내", org:"홀트아동복지회", url:"https://love.holt.or.kr/request_support/%ea%b5%ad%eb%82%b4%c2%b7%ec%99%b8-%ec%9e%85%ec%96%91%ec%9d%b8-%eb%b0%8f-%ec%9e%85%ec%96%91%ea%b0%80%ec%a1%b1%ec%9d%84-%ec%9c%84%ed%95%9c-%ed%99%88%ed%8e%98%ec%9d%b4%ec%a7%80-%e3%80%8citda-%ec%9e%87/", start:"2026-01-26", end:"2026-12-31", target:["아동", "청소년"], category:["생계비"]},
     {source:"kaswc", title:"사랑의열매 배분사업 아이디어 공모전", org:"사회복지공동모금회", url:"https://share.kaswc.or.kr/info2/9819", start:"2026-11-16", end:"2027-01-15", target:[], category:["기타"]},
     {source:"kaswc", title:"녹색교통운동 2027년 교통사고 피해가정 신규 장학생 모집", org:"녹색교통운동", url:"https://share.kaswc.or.kr/info2/9756", start:"2026-11-11", end:"2026-12-31", target:["아동", "청소년"], category:["교육비"]},
@@ -630,12 +630,14 @@
     {source:"saswc", title:"2027년 재능계발 지원사업 꿈을 칠하다 「꿈칠(Coloring your dream)」 5기 모집 안내", org:"청소년그루터기재단", url:"https://www.saswc.org/support/290089", start:"2026-12-07", end:"2026-12-23", target:["아동", "청소년"], category:["교육비"]},
     {source:"saswc", title:"2026년 위기아동지원사업 신청 안내", org:"세이브더칠드런", url:"https://www.saswc.org/support/289094", start:"2026-11-06", end:"2099-12-31", target:["아동", "위기가정"], category:["위기긴급지원"]},
     {source:"saswc", title:"긴급지원 SOS사업 안내", org:"세방이의순재단", url:"https://www.saswc.org/support/288764", start:"2026-12-01", end:"2026-12-15", target:["위기가정"], category:["위기긴급지원", "의료비", "주거비", "물품지원"]},
+    {source:"saswc", title:"2026년 IBK기업은행과 함께하는 중소기업근로자 노부모돌봄지원사업 안내", org:"대한사회복지회", url:"https://www.saswc.org/support/290267", start:"2026-12-11", end:"2099-12-31", target:["노인"], category:["기타"]},
+    {source:"bokji", title:"비영리기관을 위한 순환형 IT구독서비스 <리플러스 가치ON> 2차 시범사업 참여기관 모집 (마감시 종료)", org:"비영리IT지원센터", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33182", start:"2026-10-28", end:"2099-12-31", target:[], category:["물품지원"]},
+    {source:"bokji", title:"2026 볼보자동차코리아 장애어린이 보조기기 지원사업 신청안내", org:"재단법인 푸르메", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33206", start:"2026-11-05", end:"2026-12-18", target:["장애인", "아동", "청소년"], category:["의료비", "물품지원"]},
     {source:"bokji", title:"자동문 무료설치 캠페인", org:"주식회사코아드", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33351", start:"2026-12-11", end:"2099-12-31", target:[], category:["기타"]},
-    {source:"bokji", title:"2027년 1분기 위기가정지원사업 (~12.31)", org:"대한사회복지회", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33290", start:"2026-11-30", end:"2026-12-31", target:["위기가정"], category:["위기긴급지원"]},
-    {source:"bokji", title:"2026년 쌀타 쌀 지원사업(~12/11)", org:"사회복지법인우양", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33287", start:"2026-11-30", end:"2026-12-11", target:[], category:["물품지원"]},
-    {source:"bokji", title:"장애인 차량 정비 지원 사업 <드림카 프로젝트 시즌14> 추가 접수 안내", org:"한국장애인재단", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33280", start:"2026-09-14", end:"2099-12-31", target:["장애인"], category:["기타"]},
     {source:"bokji", title:"SK 뉴스쿨 2027년 신입생 모집 / 저소득층 무스펙 무경력 비전공자 청년 누구나 지원 가능 (무료)", org:"SK행복나눔재단", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33242", start:"2026-12-01", end:"2026-12-14", target:["청년"], category:["교육비", "자립지원"]},
-    {source:"bokji", title:"2026 볼보자동차코리아 장애어린이 보조기기 지원사업 신청안내", org:"재단법인 푸르메", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33206", start:"2026-11-05", end:"2026-12-18", target:["장애인", "아동", "청소년"], category:["의료비", "물품지원"]}
+    {source:"bokji", title:"영화 〈여전히 찬란하게〉 사회복지 현장 관계자 대상 단체관람 모집 안내", org:"페이지원필름 주식회사", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33259", start:"2026-11-19", end:"2099-12-31", target:[], category:["기타"]},
+    {source:"bokji", title:"2027년 1분기 위기가정지원사업 (~12.31)", org:"대한사회복지회", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33290", start:"2026-11-30", end:"2026-12-31", target:["위기가정"], category:["위기긴급지원"]},
+    {source:"bokji", title:"(재)우천복지재단 위기지원사업 안내 (2026-2차)", org:"우천복지재단", url:"https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33319", start:"2026-12-03", end:"2026-12-22", target:["위기가정"], category:["위기긴급지원", "의료비", "주거비", "생계비"]}
   ];
 
   PROGRAMS.forEach(function(p, i){ p.id = i; });
