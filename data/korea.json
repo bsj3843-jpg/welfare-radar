@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-11T06:20:20.502Z",
- "date": "2026-12-11",
+ "updatedAt": "2026-12-14T00:20:22.363Z",
+ "date": "2026-12-14",
  "items": [
   {
    "source": "bokji",
@@ -31,7 +31,7 @@
     "의료비",
     "물품지원"
    ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -60,7 +60,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -74,7 +74,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -88,22 +88,6 @@
     "심리정서지원"
    ],
    "fetchedAt": "2026-11-25"
-  },
-  {
-   "source": "bokji",
-   "title": "2026년 쌀타 쌀 지원사업(~12/11)",
-   "org": "사회복지법인우양",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33287",
-   "start": "2026-11-30",
-   "end": "2026-12-11",
-   "target": [
-    "노인"
-   ],
-   "category": [
-    "의료비",
-    "위기긴급지원"
-   ],
-   "fetchedAt": "2026-12-10"
   },
   {
    "source": "bokji",
@@ -121,23 +105,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-10"
-  },
-  {
-   "source": "bokji",
-   "title": "티르티르(TIRTIR)와 함께하는 2026년 저소득 여성 화장품 지원사업 참여기관 모집",
-   "org": "사회복지법인우양",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33313",
-   "start": "2026-12-04",
-   "end": "2026-12-13",
-   "target": [
-    "아동",
-    "청소년"
-   ],
-   "category": [
-    "기타"
-   ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -155,7 +123,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -169,7 +137,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -185,7 +153,7 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -201,7 +169,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-12-10"
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "bokji",
@@ -214,7 +182,23 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-11"
+   "fetchedAt": "2026-12-14"
+  },
+  {
+   "source": "bokji",
+   "title": "2026년 저소득 아동 과일 지원사업 「쌀타의 과일선물」 신청 안내 (~12/20)",
+   "org": "사회복지법인우양",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33356",
+   "start": "2026-12-11",
+   "end": "2026-12-20",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-14"
   },
   {
    "source": "kaswc",
