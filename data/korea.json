@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T23:04:24.544Z",
+ "updatedAt": "2026-12-15T06:20:19.684Z",
  "date": "2026-12-15",
  "items": [
   {
@@ -183,6 +183,19 @@
     "물품지원"
    ],
    "fetchedAt": "2026-12-14"
+  },
+  {
+   "source": "bokji",
+   "title": "당신은 상실을 말할 수 있나요? 반려동물과의 이별, 그리고 사회적 공감",
+   "org": "사랑의전화상담센터",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33371",
+   "start": "2026-12-20",
+   "end": "2099-12-31",
+   "target": [],
+   "category": [
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-12-15"
   },
   {
    "source": "kaswc",
