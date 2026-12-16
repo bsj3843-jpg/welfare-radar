@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-15T06:20:19.684Z",
- "date": "2026-12-15",
+ "updatedAt": "2026-12-16T00:06:21.048Z",
+ "date": "2026-12-16",
  "items": [
   {
    "source": "bokji",
@@ -31,7 +31,7 @@
     "의료비",
     "물품지원"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -58,7 +58,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -89,7 +89,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -107,7 +107,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -121,7 +121,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -137,7 +137,7 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -153,7 +153,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -166,7 +166,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -182,7 +182,7 @@
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-12-14"
+   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -399,6 +399,20 @@
    "start": "2026-11-16",
    "end": "2027-01-15",
    "target": [],
+   "category": [
+    "기타"
+   ]
+  },
+  {
+   "source": "kaswc",
+   "title": "2027년 재능계발 지원사업 꿈을 칠하다 꿈칠 5기 참여자 모집",
+   "org": "청소년그루터기재단",
+   "url": "https://share.kaswc.or.kr/info2/9894",
+   "start": "2026-12-07",
+   "end": "2026-12-23",
+   "target": [
+    "청소년"
+   ],
    "category": [
     "기타"
    ]
