@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-16T00:06:21.048Z",
- "date": "2026-12-16",
+ "updatedAt": "2026-12-21T00:04:18.761Z",
+ "date": "2026-12-21",
  "items": [
   {
    "source": "bokji",
@@ -14,24 +14,6 @@
     "물품지원"
    ],
    "fetchedAt": "2026-12-02"
-  },
-  {
-   "source": "bokji",
-   "title": "2026 볼보자동차코리아 장애어린이 보조기기 지원사업 신청안내",
-   "org": "재단법인 푸르메",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33206",
-   "start": "2026-11-05",
-   "end": "2026-12-18",
-   "target": [
-    "아동",
-    "청소년",
-    "장애인"
-   ],
-   "category": [
-    "의료비",
-    "물품지원"
-   ],
-   "fetchedAt": "2026-12-16"
   },
   {
    "source": "bokji",
@@ -58,7 +40,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-16"
+   "fetchedAt": "2026-12-21"
   },
   {
    "source": "bokji",
@@ -89,7 +71,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-16"
+   "fetchedAt": "2026-12-21"
   },
   {
    "source": "bokji",
@@ -107,7 +89,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-16"
+   "fetchedAt": "2026-12-21"
   },
   {
    "source": "bokji",
@@ -121,7 +103,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-16"
+   "fetchedAt": "2026-12-21"
   },
   {
    "source": "bokji",
@@ -137,23 +119,7 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-16"
-  },
-  {
-   "source": "bokji",
-   "title": "1,2월 생일 청소년을 위한 공연 티켓 선물 <생일에 떠나는 뮤지컬 바캉스>",
-   "org": "사단법인 김제동과어깨동무",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33335",
-   "start": "2026-12-08",
-   "end": "2026-12-18",
-   "target": [
-    "아동",
-    "청소년"
-   ],
-   "category": [
-    "물품지원"
-   ],
-   "fetchedAt": "2026-12-16"
+   "fetchedAt": "2026-12-21"
   },
   {
    "source": "bokji",
@@ -166,23 +132,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-16"
-  },
-  {
-   "source": "bokji",
-   "title": "2026년 저소득 아동 과일 지원사업 「쌀타의 과일선물」 신청 안내 (~12/20)",
-   "org": "사회복지법인우양",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33356",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "target": [
-    "아동",
-    "청소년"
-   ],
-   "category": [
-    "물품지원"
-   ],
-   "fetchedAt": "2026-12-16"
+   "fetchedAt": "2026-12-21"
   },
   {
    "source": "bokji",
@@ -195,7 +145,7 @@
    "category": [
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-15"
+   "fetchedAt": "2026-12-21"
   },
   {
    "source": "kaswc",
@@ -269,18 +219,6 @@
    "target": [],
    "category": [
     "주거비"
-   ]
-  },
-  {
-   "source": "kaswc",
-   "title": "온라인지원사업 신청 안내",
-   "org": "KT&G복지재단",
-   "url": "https://share.kaswc.or.kr/info2/9107",
-   "start": "2026-08-13",
-   "end": "2026-12-20",
-   "target": [],
-   "category": [
-    "기타"
    ]
   },
   {
