@@ -138,6 +138,18 @@ function parseRange(str, postedISO) {
 }
 
 /* ---------- Source A: kpang ---------- */
+// kpang 게시글은 요약본이라, 본문의 「공고 원문」 링크(다른 사이트)를 따로 뽑아 둔다.
+export function findKpangOrigin(html) {
+  const re = /<a\b[^>]*?href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const href = decodeEntities(m[1]);
+    if (/^https?:\/\/([^/]+\.)?kpang\.kr\//i.test(href)) continue;
+    if (/원문/.test(clean(m[2]))) return href;
+  }
+  return "";
+}
+
 function parseKpangDetail(url, html) {
   const text = htmlToText(html);
   const i = text.indexOf("사업 개요");
@@ -173,6 +185,7 @@ function parseKpangDetail(url, html) {
     title,
     org: orgM ? orgM[1].trim() : "",
     url,
+    origin: findKpangOrigin(html),
     start: range.start,
     end: range.end,
     target: tags.target,
@@ -192,7 +205,7 @@ async function scrapeKpang(today, ctx) {
   if (!links.length) throw new Error("kpang: no posts found. len=" + listHtml.length + " " + clean(listHtml).slice(0, 140));
   const items = await pool(links, 10, async (url) => {
     const known = ctx.known[url];
-    const fresh = known && known.fetchedAt && daysBetween(today, known.fetchedAt) < 2;
+    const fresh = known && known.fetchedAt && "origin" in known && daysBetween(today, known.fetchedAt) < 2;
     if (fresh) return known;
     if (ctx.timeLeft() < 1500) return known || null;
     const html = await (await get(url, null, Math.min(6000, ctx.timeLeft()))).text();
