@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-22T00:08:33.504Z",
- "date": "2026-12-22",
+ "updatedAt": "2026-12-23T00:00:23.667Z",
+ "date": "2026-12-23",
  "items": [
   {
    "source": "bokji",
@@ -40,7 +40,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-21"
+   "fetchedAt": "2026-12-23"
   },
   {
    "source": "bokji",
@@ -71,7 +71,7 @@
     "생계비",
     "의료비"
    ],
-   "fetchedAt": "2026-12-21"
+   "fetchedAt": "2026-12-23"
   },
   {
    "source": "bokji",
@@ -89,21 +89,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-21"
-  },
-  {
-   "source": "bokji",
-   "title": "(재)우천복지재단 위기지원사업 안내 (2026-2차)",
-   "org": "우천복지재단",
-   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33319",
-   "start": "2026-12-03",
-   "end": "2026-12-22",
-   "target": [],
-   "category": [
-    "생계비",
-    "의료비"
-   ],
-   "fetchedAt": "2026-12-21"
+   "fetchedAt": "2026-12-23"
   },
   {
    "source": "bokji",
@@ -119,7 +105,7 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-21"
+   "fetchedAt": "2026-12-23"
   },
   {
    "source": "bokji",
@@ -132,7 +118,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-21"
+   "fetchedAt": "2026-12-23"
   },
   {
    "source": "bokji",
@@ -145,7 +131,7 @@
    "category": [
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-21"
+   "fetchedAt": "2026-12-23"
   },
   {
    "source": "kaswc",
