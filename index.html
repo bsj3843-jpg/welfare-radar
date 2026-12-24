@@ -78,6 +78,23 @@
   .tile .pick-name{ font-size:20px; line-height:1.3; font-weight:700; letter-spacing:-.035em; white-space:nowrap; }
   .tile .pick-n{ font-size:16px; line-height:1.2; white-space:nowrap; } .tile .pick-n b{ font-size:27px; font-weight:700; letter-spacing:-.03em; }
   .tile .pick-n, .tile .pick-new{ grid-row:2; grid-column:1/-1; } .tile .pick-new{ justify-self:end; }
+  /* 큰 버튼 그림의 움직임 */
+  .tile svg{ overflow:visible; } .tile svg *{ transform-box:view-box; transform-origin:12px 12px; }
+  .lamp{ transition:fill .25s, stroke .25s, filter .25s; }
+  .tile.on .lamp, .tile.play .lamp{ fill:#FFC936; stroke:#FFC936; filter:drop-shadow(0 0 2.5px rgba(255,190,30,.95)); }
+  .tile .leaf{ opacity:0; fill:#CFE2FD; transform-origin:12px 12px; } .tile.on .leaf{ fill:#4D9BF5; }
+  .tile.play .lamp{ animation:lamp .5s ease-out; }
+  .tile.play .bill{ animation:bill .7s var(--spring); } .tile.play .coin{ animation:coin .7s ease-in-out; }
+  .tile.play .beat{ animation:beat .75s ease-in-out; }
+  .tile.play .leaf{ animation:leaf .7s ease-in-out; }
+  .tile.play .flash{ animation:flash .6s ease-out; }
+  @keyframes lamp{ 0%{ fill-opacity:0; } 30%{ fill-opacity:.8; } 48%{ fill-opacity:.35; } 100%{ fill-opacity:1; } }
+  @keyframes bill{ 40%{ transform:translateY(-3px) rotate(-7deg); } }
+  @keyframes coin{ 0%,100%{ transform:scaleX(1); } 25%,75%{ transform:scaleX(.08); } 50%{ transform:scaleX(1); } }
+  @keyframes beat{ 0%,36%,72%,100%{ transform:scale(1); } 18%{ transform:scale(1.2); } 54%{ transform:scale(1.14); } }
+  @keyframes leaf{ 0%{ opacity:1; transform:scaleX(1); } 50%{ transform:scaleX(.02) skewY(-10deg); } 95%{ opacity:1; } 100%{ opacity:0; transform:scaleX(-1); } }
+  @keyframes flash{ 0%{ transform:none; fill:transparent; } 25%{ transform:scale(1.22) rotate(-9deg); fill:#FFC936; } 55%{ transform:scale(.97) rotate(4deg); fill:#FFC936; } 100%{ transform:none; fill:transparent; } }
+
   .chips{ display:flex; flex-wrap:wrap; gap:8px; }
   .tiles + .chips{ margin-top:10px; }
   .chip{ display:inline-flex; align-items:center; gap:5px; min-height:42px; padding:0 13px 0 10px; border-radius:21px; font-size:16px; font-weight:500; letter-spacing:-.02em; }
@@ -214,6 +231,9 @@
   .row .due{ margin:0; font-size:14px; }
   .row-actions{ display:flex; align-items:center; }
   .row .card-cta{ width:36px; justify-content:center; padding:0; background:none; font-size:17px; }
+  .row{ background:var(--panel); } .row:first-child{ border-radius:14px 14px 0 0; } .row:last-child{ border-radius:0 0 14px 14px; } .row:only-child{ border-radius:14px; }
+  .leaving{ position:fixed; z-index:1; overflow:hidden; pointer-events:none; } .leaving:empty{ display:none; }
+  .leaving > *{ position:absolute; margin:0; } .leaving > .row{ border-radius:10px; } .leaving > .row::before{ display:none; }
   .group-more{ margin:0 0 10px; font-size:14px; color:var(--dim); }
 
   .empty{ margin-top:14px; padding:28px 20px; text-align:center; color:var(--dim); background:var(--panel); border-radius:16px; box-shadow:0 0 0 .5px var(--hair); }
@@ -261,7 +281,7 @@
     .seg-btn{ min-height:40px; } .rv-chip{ min-height:42px; border-radius:21px; }
   }
   @media (min-width:641px) and (max-width:1120px){
-    .tile{ display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px; padding:12px; } .tile svg{ display:none; }
+    .tile{ display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px; padding:12px; } .tile svg{ font-size:23px; }
     .tile .pick-name{ font-size:18px; } .tile .pick-new{ align-self:flex-start; }
   }
   @media (max-width:640px){
@@ -710,9 +730,27 @@
     });
   });
 
+  // 큰 버튼의 그림. 움직일 부분을 따로 나눠 그렸습니다
+  var TILE_ICONS = {
+    "주거비": '<path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.8 10v9.5h12.4V10"/><rect class="lamp" x="9.3" y="12" width="5.4" height="4.6" rx=".8"/>',
+    "생계비": '<g class="bill"><rect x="2.5" y="6.5" width="19" height="11.5" rx="2.2"/><path d="M5.8 9.6v.1M18.2 14.9v.1"/><circle class="coin" cx="12" cy="12.25" r="2.8"/></g>',
+    "의료비": '<g class="beat"><path d="M12 20.2C6 16 3.2 12.6 3.2 9c0-2.8 2.1-4.8 4.7-4.8 1.8 0 3.3 1 4.1 2.5.8-1.5 2.3-2.5 4.1-2.5 2.6 0 4.7 2 4.7 4.8 0 3.6-2.8 7-8.8 11.2Z"/><path d="M12 9.2v5M9.5 11.7h5"/></g>',
+    "교육비": '<path d="M12 6.3C10.3 4.9 7.6 4.4 3.5 4.7v13.6c4.1-.3 6.8.2 8.5 1.6 1.700-1.400 4.400-1.900 8.500-1.600V4.700C16.400 4.400 13.700 4.900 12 6.300Z"/><path d="M12 6.300v13.600"/><path class="leaf" d="M12 6.300c1.700-1.400 4.400-1.900 8.500-1.600v13.600c-4.100-.3-6.800.2-8.500 1.600Z"/>',
+    "위기긴급지원": '<path class="flash" d="M13 3 5 14h5.500L11 21l8-11h-5.500Z"/>'
+  };
+  // 마우스를 올리거나, 키보드로 고르거나, 누를 때 한 번 움직입니다 (모두 0.8초 안)
+  function playIcon(tile, again){
+    if(!canMove(tile) || (tile.playing && !again)) return;
+    clearTimeout(tile.playing);
+    tile.classList.remove('play');
+    void tile.offsetWidth;
+    tile.classList.add('play');
+    tile.playing = setTimeout(function(){ tile.classList.remove('play'); tile.playing = 0; }, 800);
+  }
+
   function tileHTML(key, val, big){
     return '<button type="button" class="' + (big ? 'tile' : 'chip') + '" aria-pressed="false" data-key="' + key + '" data-val="' + val + '">' +
-      ic(ICON_OF[val]) + '<span class="pick-name">' + typeName(val) + '</span><span class="pick-n"><b class="tabular"></b>' + (big ? '건' : '') + '</span>' +
+      (big ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + TILE_ICONS[val] + '</svg>' : ic(ICON_OF[val])) + '<span class="pick-name">' + typeName(val) + '</span><span class="pick-n"><b class="tabular"></b>' + (big ? '건' : '') + '</span>' +
       (key === 'category' ? '<span class="pick-new" hidden></span>' : '') + '</button>';
   }
   $("mainTypes").innerHTML = MAIN_TYPES.map(function(c){ return tileHTML('category', c, true); }).join('');
@@ -723,6 +761,11 @@
       var btn = e.target.closest('button');
       if(btn) toggle(btn.getAttribute('data-key'), btn.getAttribute('data-val'));
     });
+  });
+  document.querySelectorAll('.tile').forEach(function(tile){
+    tile.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') playIcon(tile); });
+    tile.addEventListener('focus', function(){ if(tile.matches(':focus-visible')) playIcon(tile); });
+    tile.addEventListener('click', function(){ playIcon(tile, true); });
   });
   function toggle(key, val){
     var set = state[key];
@@ -1017,22 +1060,57 @@
     document.querySelectorAll('#cards [data-k]').forEach(function(c){ boxes[c.getAttribute('data-k')] = c.getBoundingClientRect(); });
     return boxes;
   }
-  // 남는 공고는 새 자리로 미끄러지고, 새로 나타난 공고는 옅게 떠오릅니다
-  function settleCards(before){
-    var h = window.innerHeight, moves = [];
+  // 버튼을 누르면 안 맞는 공고는 그 자리에서 빠지고, 맞는 공고는 새 자리로 모여듭니다.
+  // 결과는 이미 바뀐 뒤이고 움직임만 덧입히므로, 움직이는 중에 또 눌러도 기다리지 않습니다
+  var leaving = document.createElement('div');
+  leaving.className = 'leaving';
+  leaving.setAttribute('aria-hidden', 'true');
+  leaving.inert = true;
+  $("pane").appendChild(leaving);
+  var sweepTimer = 0;
+  function sweep(){ clearTimeout(sweepTimer); leaving.textContent = ''; }
+  function snapshotCards(){
+    sweep();
+    var view = $("pane").getBoundingClientRect();
+    var top = Math.max(0, view.top), bottom = Math.min(window.innerHeight, view.bottom), shot = { boxes: cardBoxes(), copies: [], view: { top: top, left: view.left, width: view.width, height: bottom - top } };
     document.querySelectorAll('#cards [data-k]').forEach(function(c){
-      var now = c.getBoundingClientRect(), old = before[c.getAttribute('data-k')];
-      if(now.top > h || now.bottom < 0) return;
-      moves.push([c, now, old]);
+      var b = shot.boxes[c.getAttribute('data-k')];
+      if(b.bottom > top && b.top < bottom) shot.copies.push(c);
     });
-    moves.forEach(function(m){
-      var now = m[1], old = m[2];
-      if(old && Math.abs(old.top - now.top) < h * 1.2){
-        if(old.top === now.top && old.left === now.left) return;
-        move(m[0], [{ transform: 'translate(' + (old.left - now.left) + 'px,' + (old.top - now.top) + 'px)' }, { transform: 'none' }], { duration: 380, easing: EASE });
-      } else {
-        move(m[0], [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    return shot;
+  }
+  function settleCards(before){
+    var h = window.innerHeight, moves = [], stay = {}, v = before.view;
+    document.querySelectorAll('#cards [data-k]').forEach(function(c){
+      stay[c.getAttribute('data-k')] = true;
+      var now = c.getBoundingClientRect();
+      if(now.top > h || now.bottom < 0) return;
+      moves.push([c, now, before.boxes[c.getAttribute('data-k')]]);
+    });
+    leaving.style.cssText = 'top:' + v.top + 'px;left:' + v.left + 'px;width:' + v.width + 'px;height:' + v.height + 'px';
+    before.copies.forEach(function(c){
+      var k = c.getAttribute('data-k'), b = before.boxes[k];
+      if(stay[k]) return;
+      c.removeAttribute('data-k');
+      c.style.cssText = 'top:' + (b.top - v.top) + 'px;left:' + (b.left - v.left) + 'px;width:' + b.width + 'px;height:' + b.height + 'px';
+      leaving.appendChild(c);
+      move(c, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(10px) scale(.94)' }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
+    });
+    sweepTimer = setTimeout(sweep, 200);
+    moves.forEach(function(m, i){
+      var now = m[1], old = m[2], wait = Math.min(i * 16, 110);
+      if(!old){
+        move(m[0], [{ opacity: 0, transform: 'translateY(18px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 60 + wait, easing: EASE, fill: 'backwards' });
+        return;
       }
+      var dx = old.left - now.left, dy = old.top - now.top, far = Math.abs(dy) > h * .7;
+      if(!dx && !dy) return;
+      // 화면 밖 멀리 있던 공고는 가장자리에서 들어옵니다
+      if(far) dy = (dy > 0 ? 1 : -1) * h * .7;
+      move(m[0], [{ opacity: far ? 0 : 1, transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: wait, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    });
+    document.querySelectorAll('#cards .group-title, #cards .group-more').forEach(function(t){
+      move(t, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
     });
   }
 
@@ -1092,7 +1170,7 @@
     if(near.length) html += sectionHTML('near', '대상이 다른 ' + esc(TYPE_ORDER.filter(function(c){ return state.category.has(c); }).map(typeName).join(', ')) + ' 공고', near, list.length + rest.length, function(){ return ''; });
     if(html === shownHTML) return;
     var cards = $("cards");
-    var first = shownHTML === null, before = byPerson && canMove(cards) ? cardBoxes() : null;
+    var first = shownHTML === null, before = byPerson && canMove(cards) ? snapshotCards() : null;
     cards.innerHTML = shownHTML = html;
     if(first) cards.querySelectorAll('.card').forEach(function(c, i){
       if(i < 8) move(c, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 45, easing: EASE, fill: 'backwards' });
