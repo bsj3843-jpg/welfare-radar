@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { scrapeAll, todayKST } = await import(pathToFileURL(join(root, "netlify", "lib", "scrape.mjs")).href);
+const { scrapeAll, stampFirstSeen, todayKST } = await import(pathToFileURL(join(root, "netlify", "lib", "scrape.mjs")).href);
 
 const SOURCES = ["kaswc", "bokji"];
 const FILE = join(root, "data", "korea.json");
@@ -47,7 +47,7 @@ async function main() {
 
   const merged = new Map();
   for (const p of prev.items || []) if (p.end >= today && SOURCES.includes(p.source)) merged.set(p.url, p);
-  for (const src of Object.keys(items)) for (const p of items[src]) merged.set(p.url, p);
+  for (const src of Object.keys(items)) for (const p of items[src]) merged.set(p.url, stampFirstSeen(p, known, today));
   const list = Array.from(merged.values()).sort((a, b) => (a.source + a.url < b.source + b.url ? -1 : 1));
 
   const counts = {};

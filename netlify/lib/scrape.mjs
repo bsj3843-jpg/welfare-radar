@@ -89,14 +89,35 @@ const CATEGORY_RULES = [
   ["교육비", /교육|장학|학습|학업|멘토링|진학|교재|문해|리터러시|코딩|스쿨|어학|강좌|배움/],
   ["자립지원", /자립|취업|창업|일자리|직업|재무|금융|자산형성|저축/],
   ["심리정서지원", /심리|정서|상담|치유|마음|우울|자살|정신건강|트라우마|힐링|명상/],
-  ["위기긴급지원", /위기|긴급|재난|화재|학대|폭력|응급|피해/],
+  ["위기긴급지원", /위기|긴급|재난|화재|학대|폭력|응급|피해자|범죄\s?피해/],
   ["물품지원", /물품|김장|김치|쌀|식품|식료|도시락|밀키트|기기|노트북|후원품|의류|가전|현물|키트|난방|연탄|방한|선물|꾸러미|간식|문구|가방|도서/],
 ];
 
-export function classify(text) {
+// 공고 본문에 비용 이름이 그대로 적혀 있으면 지원 종류로 본다 ("의료비, 주거비, 교육비, 생계비 등 지원").
+// 낱말만 보는 CATEGORY_RULES와 달리 개수 제한 없이 모두 남긴다. "임차보증금 지원 제외"처럼 빠지는 항목은 세지 않는다.
+const COST_RULES = [
+  ["생계비", /생계비|생활비|생활안정자금/g],
+  ["의료비", /의료비|치료비|수술비|병원비/g],
+  ["주거비", /주거비|월세|임차료|임차보증금|주거환경\s?개선비/g],
+  ["교육비", /교육비|학원비|장학금/g],
+];
+const NOT_SUPPORT = /아이디어\s?공모전|홈페이지.{0,20}(개설|오픈)|단체\s?관람|온라인\s?캠페인/;
+
+function namedCosts(detail) {
+  return COST_RULES.filter(([, re]) =>
+    [...detail.matchAll(re)].some((m) => !/제외|불가|지원하지|지원\s?안/.test(detail.slice(m.index, m.index + 40)))
+  ).map((r) => r[0]);
+}
+
+// text: 제목과 본문 앞부분, detail: 본문 전체(있을 때만)
+export function classify(text, detail = "", title = text) {
   const target = TARGET_RULES.filter((r) => r[1].test(text)).map((r) => r[0]);
-  const category = CATEGORY_RULES.filter((r) => r[1].test(text)).map((r) => r[0]).slice(0, 2);
-  return { target, category: category.length ? category : ["기타"] };
+  if (NOT_SUPPORT.test(title)) return { target, category: ["기타"] };
+  const byWord = CATEGORY_RULES.filter((r) => r[1].test(text)).map((r) => r[0]);
+  const category = new Set(byWord.slice(0, 2));
+  if (byWord.includes("위기긴급지원")) category.add("위기긴급지원");
+  for (const c of namedCosts(detail)) category.add(c);
+  return { target, category: category.size ? [...category] : ["기타"] };
 }
 
 /* ---------- date helpers ---------- */
@@ -183,18 +204,26 @@ export function parseKpangDetail(url, html) {
   if (!title) return null;
 
   const tagText = title + " " + seg.slice(0, 700);
-  const tags = classify(tagText);
+  const tags = classify(tagText, seg, title);
   return {
     source: "kpang",
     title,
     org: orgM ? orgM[1].trim() : "",
     url,
     origin: findKpangOrigin(html),
+    ...(posted ? { posted } : {}),
     start: range.start,
     end: range.end,
     target: tags.target,
     category: tags.category,
   };
+}
+
+// 게시일을 알 수 없는 출처를 위해, 처음 수집된 날을 남긴다. 이미 있던 공고에는 날짜를 지어내지 않는다.
+export function stampFirstSeen(p, known, today) {
+  if (!Object.keys(known).length) return p;
+  const firstSeen = known[p.url] ? known[p.url].firstSeen : today;
+  return firstSeen ? { ...p, firstSeen } : p;
 }
 
 const daysBetween = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 86400000);
@@ -281,7 +310,7 @@ async function scrapeHolt(today, ctx) {
         start,
         end,
         target: siteTarget.length ? siteTarget : tags.target,
-        category: siteBiz ? [siteBiz] : tags.category,
+        category: siteBiz && !NOT_SUPPORT.test(title) ? [siteBiz] : tags.category,
       });
     }
     if (!allOpen) break;
@@ -359,7 +388,7 @@ async function scrapeKaswc(today, ctx) {
   });
   return open.map((it, i) => {
     const title = stripOrgPrefix(full[i] || it.title, it.org);
-    const tags = classify(title + " " + it.org);
+    const tags = classify(title + " " + it.org, "", title);
     return {
       source: "kaswc",
       title,
@@ -426,12 +455,13 @@ function parseSaswcDetail(it, html) {
   const org = tm ? tm[1].trim() : "";
   const title = (tm ? tm[2] : it.title).trim();
   if (!title) return null;
-  const tags = classify(title + " " + lines.join(" ").slice(0, 600));
+  const tags = classify(title + " " + lines.join(" ").slice(0, 600), lines.join(" "), title);
   return {
     source: "saswc",
     title,
     org,
     url: SASWC_BASE + "/" + it.id,
+    posted: it.posted,
     start: range.start,
     end: range.end,
     target: tags.target,
@@ -523,12 +553,13 @@ function parseBokjiDetail(it, html) {
   const tm = it.title.match(/^\[([^\]]+)\]\s*(.*)$/);
   const title = (tm && tm[2] ? tm[2] : it.title).trim();
   if (!title) return null;
-  const tags = classify(title + " " + lines.join(" ").slice(0, 700));
+  const tags = classify(title + " " + lines.join(" ").slice(0, 700), lines.join(" "), title);
   return {
     source: "bokji",
     title,
     org: it.org,
     url: BOKJI_VIEW + it.id,
+    posted: it.posted,
     start: range.start,
     end: range.end,
     target: tags.target,

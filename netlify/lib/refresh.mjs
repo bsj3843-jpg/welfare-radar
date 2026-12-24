@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { scrapeAll, todayKST } from "./scrape.mjs";
+import { scrapeAll, stampFirstSeen, todayKST } from "./scrape.mjs";
 
 export const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -33,7 +33,7 @@ export async function runRefresh(store) {
     if (p.end >= today) merged.set(p.url, p);
   }
   for (const src of Object.keys(items)) {
-    for (const p of items[src]) merged.set(p.url, p);
+    for (const p of items[src]) merged.set(p.url, stampFirstSeen(p, known, today));
   }
 
   const list = Array.from(merged.values());
