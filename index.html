@@ -896,13 +896,12 @@
     var found = info.posted ? [info.posted, '게시일'] :
       slug ? [slug[1] + '-' + slug[2] + '-' + slug[3], '게시일'] :
       p.added ? [p.added, '등록일'] :
-      info.firstSeen || FIRST_SEEN[p.url] ? [info.firstSeen || FIRST_SEEN[p.url], '처음 보인 날'] :
-      p.isNew ? [dayKey(today), '지난 방문 뒤 추가'] : null;
+      info.firstSeen || FIRST_SEEN[p.url] ? [info.firstSeen || FIRST_SEEN[p.url], '처음 보인 날'] : null;
     if(!found || found[0] > dayKey(today)) return null;
     return { date: found[0], kind: found[1], ago: Math.round((today - parseDate(found[0])) / 86400000) };
   }
   function agoText(n){ return n === 0 ? '오늘' : n === 1 ? '어제' : n + '일 전'; }
-  function addedText(a){ return a.kind === '지난 방문 뒤 추가' ? a.kind : a.kind + ' ' + fmt(parseDate(a.date)); }
+  function addedText(a){ return a.kind + ' ' + fmt(parseDate(a.date)); }
   function byNewest(a, b){
     var x = a.when, y = b.when;
     if(!x !== !y) return x ? -1 : 1;
