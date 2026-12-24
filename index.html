@@ -554,6 +554,8 @@
 <script>
   var LAST_UPDATED = "2026-12-24";
   var API_BASE = "https://snwc.netlify.app";
+  // 매일 바뀌는 공고 데이터는 GitHub Pages에서 읽는다 (Netlify 재배포 불필요)
+  var DATA_BASE = "https://bsj3843-jpg.github.io/welfare-radar/";
 
   var SOURCES = { kpang: "정보광장", holt: "홀트아동복지회", kaswc: "한국사회복지관협회", saswc: "서울시사회복지관협회", bokji: "복지넷", user: "직원 등록" };
 
@@ -650,6 +652,7 @@
   var koreaItems = [];
   var userItems = [];
   var scrapedUpdatedAt = null;
+  var scrapedDate = '';
 
   function parseDate(s){ var parts = s.split("-").map(Number); return new Date(parts[0], parts[1]-1, parts[2]); }
   function startOfToday(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
@@ -1197,16 +1200,45 @@
   }
   function applyScraped(data){
     scrapedUpdatedAt = data.updatedAt || null;
+    scrapedDate = data.date || '';
     scrapedItems = cleanItems(data.items);
-    if (data.updatedAt && data.date >= LAST_UPDATED) {
-      document.getElementById('lastUpdated').textContent = updatedLabel(data.updatedAt);
-    }
+    showUpdated();
     rebuildPrograms();
   }
+  function showUpdated(){
+    document.getElementById('lastUpdated').textContent =
+      (scrapedUpdatedAt && scrapedDate >= LAST_UPDATED) ? updatedLabel(scrapedUpdatedAt) : LAST_UPDATED;
+  }
+  // 배포된 index.html 안의 PROGRAMS 배열을 코드 실행 없이 JSON으로 바꿔 읽는다.
+  function parsePublishedPage(html){
+    var day = html.match(/\bLAST_UPDATED\s*=\s*"(\d{4}-\d{2}-\d{2})";/);
+    var list = html.match(/\bPROGRAMS\s*=\s*(\[[\s\S]*?\n\s*\]);/);
+    if (!day || !list) return null;
+    var json = list[1].replace(/"(?:[^"\\]|\\.)*"|([A-Za-z_]+)(?=\s*:)/g, function(m, key){ return key ? '"' + key + '"' : m; });
+    return { date: day[1], items: cleanItems(JSON.parse(json)) };
+  }
+  function loadPublished(){
+    if (location.href.indexOf(DATA_BASE) === 0) return Promise.resolve();
+    return fetch(DATA_BASE + 'index.html?t=' + Date.now(), { cache: 'no-store' }).then(function(res){
+      return res.ok ? res.text() : '';
+    }).then(function(html){
+      var page = parsePublishedPage(html);
+      if (!page || !page.items.length || page.date < LAST_UPDATED) return;
+      LAST_UPDATED = page.date;
+      BASE_PROGRAMS = page.items;
+      showUpdated();
+      rebuildPrograms();
+    }).catch(function(){ /* 실패하면 페이지에 내장된 목록을 그대로 쓴다 */ });
+  }
+  loadPublished();
   function loadKorea(){
-    return fetch('data/korea.json?t=' + Date.now(), { cache: 'no-store' }).then(function(res){
-      return res.ok ? res.json() : null;
-    }).then(function(data){
+    function read(base){
+      return fetch(base + 'data/korea.json?t=' + Date.now(), { cache: 'no-store' }).then(function(res){
+        if (!res.ok) throw new Error('bad_status');
+        return res.json();
+      });
+    }
+    return read(DATA_BASE).catch(function(){ return read(''); }).then(function(data){
       if (data && Array.isArray(data.items)) { koreaItems = cleanItems(data.items); rebuildPrograms(); }
     }).catch(function(){ /* optional file */ });
   }
@@ -1248,7 +1280,7 @@
       if (!res.ok) throw new Error('bad_status');
       return res.json();
     }).then(function(){
-      return Promise.all([loadScraped(), loadKorea()]).then(function(r){ return r[0]; });
+      return Promise.all([loadScraped(), loadKorea(), loadPublished()]).then(function(r){ return r[0]; });
     }).then(function(data){
       setRefreshing(false);
       if (!data) { showToast('수집 결과를 불러오지 못했어요'); return; }

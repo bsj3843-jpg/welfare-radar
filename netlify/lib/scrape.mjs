@@ -150,7 +150,7 @@ export function findKpangOrigin(html) {
   return "";
 }
 
-function parseKpangDetail(url, html) {
+export function parseKpangDetail(url, html) {
   const text = htmlToText(html);
   const i = text.indexOf("사업 개요");
   if (i < 0) return null;
@@ -166,7 +166,11 @@ function parseKpangDetail(url, html) {
   if (!periodM) return null;
   if (statusM && /마감|종료/.test(statusM[1])) return null;
 
-  const posted = postedM ? toISO(postedM[1], Number(postedM[2]), Number(postedM[3])) : null;
+  // 게시일이 본문에 없으면 글 주소(/2026122404/)의 날짜를 쓴다. 없으면 "1월 22일까지"가 시작일=마감일로 잘못 읽힌다.
+  const slugM = url.match(/\/(20\d{2})(\d{2})(\d{2})\d{2}\/?$/);
+  const posted = postedM
+    ? toISO(postedM[1], Number(postedM[2]), Number(postedM[3]))
+    : slugM ? slugM[1] + "-" + slugM[2] + "-" + slugM[3] : null;
   const range = parseRange(periodM[1], posted);
   if (!range) return null;
 

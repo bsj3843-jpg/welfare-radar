@@ -1,3 +1,7 @@
+[build]
+  # 공고 데이터만 바뀐 푸시는 배포하지 않는다 (배포 크레딧 절약)
+  ignore = "node tools/netlify-ignore.mjs"
+
 [functions]
   directory = "netlify/functions"
 
